@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>1-to-1 Private Chat</title>
+</head>
+<body>
+
+<h2>Private Chat</h2>
+
+Username:
+<input id="username" placeholder="Enter username">
+<button onclick="connect()">Connect</button>
+
+<br><br>
+
+<div id="chatBox" style="border:1px solid black;height:250px;overflow:auto;"></div>
+
+<br>
+
+To:
+<input id="toUser" placeholder="Recipient">
+<br>
+
+Message:
+<input id="msg">
+<button onclick="send()">Send</button>
+
+<script>
+    let socket;
+
+    function connect() {
+        let user = document.getElementById("username").value;
+        socket = new WebSocket(
+            "ws://192.168.0.101:8080/ChatBotApp/chat?user=" + user
+        );
+
+        socket.onmessage = function(event) {
+            document.getElementById("chatBox").innerHTML +=
+                "<p>" + event.data + "</p>";
+        };
+    }
+
+    function send() {
+        let toUser = document.getElementById("toUser").value;
+        let msg = document.getElementById("msg").value;
+
+        socket.send(toUser + ":" + msg);
+        document.getElementById("msg").value = "";
+    }
+</script>
+
+</body>
+</html>
